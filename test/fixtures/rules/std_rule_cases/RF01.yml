@@ -1848,3 +1848,11 @@ test_pass_bigquery_model_argument:
     rules:
       references.from:
         force_enable: true
+
+test_pass_sqlite_in_qualified_table_name:
+  # The table after IN is a table, not a column of an unknown table.
+  pass_str: |
+    SELECT t.a FROM t WHERE t.a IN main.u
+  configs:
+    core:
+      dialect: sqlite

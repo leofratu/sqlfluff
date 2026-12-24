@@ -280,6 +280,17 @@ def _get_select_statement_info(
         clause = segment.get_child(potential_clause)
         if clause:
             reference_buffer += _get_object_references(clause)
+    # A table can sit straight in an expression, as in SQLite's
+    # ``a IN schema.table``. It names a table, not a column.
+    table_reference_buffer += [
+        ref
+        for ref in reference_buffer
+        if ref.is_type("table_reference")
+        and is_qualified(ref, dialect.name if dialect else None)
+    ]
+    reference_buffer = [
+        ref for ref in reference_buffer if not ref.is_type("table_reference")
+    ]
 
     # Get all select targets.
     _select_clause = segment.get_child("select_clause")

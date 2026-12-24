@@ -1,0 +1,9 @@
+SELECT * FROM t WHERE a IN u;
+
+SELECT * FROM t WHERE a NOT IN main.u;
+
+SELECT * FROM t WHERE a IN ();
+
+SELECT * FROM t WHERE a IN (1, 2);
+
+SELECT * FROM t WHERE a IN (SELECT b FROM u) AND c = 1;

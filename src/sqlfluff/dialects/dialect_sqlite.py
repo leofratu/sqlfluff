@@ -410,6 +410,25 @@ sqlite_dialect.replace(
         Ref("TildeSegment"),
         Ref("NotOperatorGrammar"),
     ),
+    # SQLite allows a table or table-valued function after IN without brackets,
+    # and an empty list.
+    # https://www.sqlite.org/lang_expr.html#in_op
+    InOperatorGrammar=Sequence(
+        Ref.keyword("NOT", optional=True),
+        "IN",
+        OneOf(
+            Bracketed(
+                OneOf(
+                    Delimited(Ref("Expression_A_Grammar")),
+                    Ref("SelectableGrammar"),
+                    optional=True,
+                ),
+                parse_mode=ParseMode.GREEDY,
+            ),
+            Ref("FunctionSegment"),
+            Ref("TableReferenceSegment"),
+        ),
+    ),
     Expression_A_Grammar=Sequence(
         Ref("Tail_Recurse_Expression_A_Grammar"),
         AnyNumberOf(
